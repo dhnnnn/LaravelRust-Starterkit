@@ -39,6 +39,7 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 Load the relevant skill under `.agents/skills/` when working on these areas:
 
 - `writing-laravel-rust-apps` — Locating version-matched framework docs, application structure, resource handlers, action functions, and Rust style.
+- `laravel-rust-best-practices` — Backend quality bar and review checklist; routes detailed work to the specialized skills below instead of duplicating them.
 - `database-and-models` — Models, typed queries, relationships, forward-only migrations, schema builder, and factories.
 - `validation-and-input` — Typed request bodies (`Valid<T>`), query structs (`Query<T>`), authorization hooks, and custom rules.
 - `auth-and-authorization` — Session/request authentication, two-factor authentication, personal access tokens, password confirmation, auth pages, `#[policy]` structs, and permission checks.
@@ -46,4 +47,5 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `ai-sdk` — AI agents, tools, structured output, streaming chat, conversations, embeddings, media generation, classification, and AI fakes.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `inertia-best-practices` — Frontend quality bar and review checklist for Inertia pages; complements `inertia-frontend` without duplicating it.
 - `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
