@@ -1,38 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Rust Starter Kit
 
-## About Laravel
+Backend starter kit berbasis **[Laravel for Rust](https://laravel.com/rust/docs)** dengan frontend Inertia + React + TypeScript + Tailwind.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Fitur Bawaan
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+- PostgreSQL (via `laravel-rust` fitur `database-postgres`)
+- Session, cache, dan queue berbasis database (tanpa dependency eksternal)
+- Redis siap pakai (opsional — aktifkan jika dibutuhkan)
+- Inertia v3 + React + Vite untuk frontend
+- Migrations, seeders, factories, dan testing setup
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Persyaratan
 
-## Learning Laravel
+- Rust 1.99+ (`rustup`)
+- Node.js 24+ (`node -v`)
+- PostgreSQL 14+ (disarankan [Postgres.app](https://postgresapp.com) di macOS)
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+## Quickstart
 
-## Contributing
+```bash
+# 1. Buat database
+createdb starterkit
 
-We welcome bug reports and feature ideas as [issues](https://github.com/laravel/rust/issues). This repository doesn't accept pull requests from outside contributors. Instead, once the Laravel team approves an issue, an agent makes the change and opens the pull request. To learn what makes a good issue and what happens after you open one, check out the [contribution guide](CONTRIBUTING.md).
+# 2. Siapkan environment
+cp .env.example .env
+# sesuaikan DATABASE_URL bila perlu:
+# DATABASE_URL=postgres://postgres@127.0.0.1/starterkit
 
-## Code of Conduct
+# 3. Install dependencies frontend
+npm install
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 4. Jalankan migrasi + seeder
+cargo run -- migrate --seed
 
-## Security Vulnerabilities
+# 5. Development (server + queue worker + vite sekaligus)
+npm run dev
+```
 
-Please review [our security policy](https://github.com/laravel/rust/security/policy) on how to report security vulnerabilities.
+Aplikasi berjalan di `http://localhost:8000`.
 
-## License
+> Akun uji dari seeder: `test@example.com`
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Perintah Berguna
+
+```bash
+cargo run                       # jalankan server saja
+cargo run -- queue:work         # jalankan queue worker
+cargo run -- migrate            # migrasi database
+cargo run -- migrate --seed     # migrasi + seeder
+cargo run -- route:list         # daftar route
+cargo test                      # test suite
+cargo clippy --all-targets      # lint Rust
+npm run build                   # build aset frontend produksi
+npm run types:check             # typecheck frontend
+```
+
+## Struktur Proyek
+
+| Path | Isi |
+|---|---|
+| `src/app.rs` | Konfigurasi aplikasi (migrasi, auth, routing, middleware) |
+| `src/routes/` | Definisi route (`web.rs`, `api.rs`, `channels.rs`) |
+| `src/http/handlers/` | Handler request per resource |
+| `src/models/` | Model, factory, policy |
+| `src/config/` | Struct konfigurasi aplikasi |
+| `src/console/` | Console commands |
+| `src/events/`, `src/listeners/` | Events & listeners |
+| `database/migrations/` | Migrasi database |
+| `database/seeders/` | Seeder |
+| `resources/js/pages/` | Halaman Inertia (React) |
+| `tests/` | Feature & component tests |
+
+## Menambahkan Fitur Baru
+
+Pola umum menambah resource (contoh: `posts`):
+
+1. **Migration** — buat `database/migrations/0002_01_01_000000_create_posts_table.rs`
+2. **Model** — tambah `src/models/post.rs` (beserta factory & policy di file yang sama), daftarkan di `src/models/mod.rs`
+3. **Handler** — buat `src/http/handlers/post.rs` dengan action standar (`index`, `show`, `store`, `update`, `destroy`)
+4. **Route** — daftarkan di `src/routes/api.rs` atau `src/routes/web.rs`
+5. **Halaman** — buat komponen Inertia di `resources/js/pages/Posts/`
+6. **Test** — tulis feature test di `tests/`
+
+## Redis (Opsional)
+
+Secara default cache & queue memakai driver database agar mudah mulai. Untuk aktifkan Redis:
+
+```bash
+# jalankan redis lokal, lalu di .env:
+CACHE_STORE=redis
+QUEUE_CONNECTION=redis
+```
+
+## Dokumentasi Framework
+
+- Panduan aplikasi: [laravel.com/rust/docs](https://laravel.com/rust/docs)
+- Skill docs berversion tersedia di `.agents/skills/` (lihat `AGENTS.md`)
+
+## Lisensi
+
+MIT
